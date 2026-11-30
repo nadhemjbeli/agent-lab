@@ -10,11 +10,11 @@ Read: Claude tool use overview (40 min, concepts only) · Gemini function callin
 
 | Concept | Claude's name | Gemini's name |
 |---|---|---|
-| Tool definition |  **tools**: Each entry is an object with three fields: name, description, input_schema | |
-| Tool call (the model asks your code to run something) | **tool_use**, a block inside the response's content list, with fields id, name and input. | |
-| Tool result (you send the output back) | **tool_result**: it goes in a user-role message with fields tool_use_id and content | |
-| How a result is matched to its call | stop_reason field equals "tool_use" | |
-| How you know the model wants a tool, not a final answer | content list contains a block whose type is "tool_use" | |
+| Tool definition |  **tools**: Each entry is an object with three fields: name, description, input_schema | **tools**: name, description, input_schema |
+| Tool call (the model asks your code to run something) | **tool_use**, a block inside the response's content list, with fields `id`, `name` and `input`. | **tools**: `name`, `description`, `input_schema` |
+| Tool result (you send the output back) | **tool_result**: it goes in a user-role message with fields tool_use_id and content | A tool_result content block in a user message: tool_use_id, content |
+| How a result is matched to its call | the id | tool_use_id = the call's id |
+| How you know the model wants a tool, not a final answer | response.functionCalls is non-empty (otherwise read response.text) | stop_reason: "tool_use" |
 
 ### Questions
 

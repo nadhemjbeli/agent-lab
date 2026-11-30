@@ -106,7 +106,7 @@ Last updated: 2026-11-28
 | 10 · Capstone | 12 Apr – 9 May | not started |
 | 11 · System design & GCP cert | 10 May – 4 Jul | not started |
 
-**Current position:** Phase 1, Week 1, Session A (Read) in progress.
+**Current position:** Phase 1, Week 1: Session A (Read) done on 30 Nov 2026 → next is Session B (Code along).
 
 ## Solution log
 
