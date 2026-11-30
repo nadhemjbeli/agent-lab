@@ -94,7 +94,7 @@ Last updated: 2026-11-28
 | Phase | Planned | Status |
 |---|---|---|
 | 0 · Setup | before 30 Nov | **done** (28 Nov 2026) |
-| 1 · Foundations | 30 Nov – 13 Dec | not started |
+| 1 · Foundations | 30 Nov – 13 Dec | **in progress** (started 29 Nov 2026) |
 | 2 · LangChain JS essentials | 14 – 20 Dec | not started |
 | 3 · LangGraph core | 21 Dec – 10 Jan | not started |
 | 4 · LangGraph in production | 11 – 31 Jan | not started |
@@ -106,10 +106,11 @@ Last updated: 2026-11-28
 | 10 · Capstone | 12 Apr – 9 May | not started |
 | 11 · System design & GCP cert | 10 May – 4 Jul | not started |
 
-**Current position:** Phase 0 done → next is Phase 1, Week 1, Session A (starts Mon 30 Nov 2026).
+**Current position:** Phase 1, Week 1, Session A (Read) in progress.
 
 ## Solution log
 
 *One line per solution the user explicitly asked for and confirmed. Empty so far.*
 
-(none)
+- 2026-11-29 · Phase 1, W1 Session A · concept table row "Tool definition" (Claude's name): answer given on request after the user got it wrong.
+- 2026-11-29 · Phase 1, W1 Session A · concept table rows 4 ("How a result is matched to its call") and 5 ("tool vs. final answer"): full answers given on request after the user's attempts and a fill-in-the-blank outline didn't land.

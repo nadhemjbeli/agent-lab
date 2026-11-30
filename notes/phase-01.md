@@ -10,22 +10,22 @@ Read: Claude tool use overview (40 min, concepts only) · Gemini function callin
 
 | Concept | Claude's name | Gemini's name |
 |---|---|---|
-| Tool definition | | |
-| Tool call (the model asks your code to run something) | | |
-| Tool result (you send the output back) | | |
-| How a result is matched to its call | | |
-| How you know the model wants a tool, not a final answer | | |
+| Tool definition |  **tools**: Each entry is an object with three fields: name, description, input_schema | |
+| Tool call (the model asks your code to run something) | **tool_use**, a block inside the response's content list, with fields id, name and input. | |
+| Tool result (you send the output back) | **tool_result**: it goes in a user-role message with fields tool_use_id and content | |
+| How a result is matched to its call | stop_reason field equals "tool_use" | |
+| How you know the model wants a tool, not a final answer | content list contains a block whose type is "tool_use" | |
 
 ### Questions
 
 **Who actually runs the function?**
-
+My code does. The model only sends back a request: functionCall { id, name, args }. My app looks up the function by name, checks the args, runs it, and returns the output as a functionResponse
 
 **Does the model receive your code, or only its description?**
-
+Only the description: the name, the description and the parameters schema. It works like an OpenAPI spec, where the client sees the contract but never the code behind the endpoint
 
 **What happens if the model asks for two functions in one turn?**
-
+That's parallel function calling. response.functionCalls has two entries, each with its own id. Since they don't depend on each other, you can run both at once (Promise.all). Then you send both results back in one user turn, with one functionResponse part per call
 
 ## Week 1 · Session B (Code along)
 
