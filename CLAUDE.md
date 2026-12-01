@@ -115,3 +115,4 @@ Last updated: 2026-11-28
 - 2026-11-29 · Phase 1, W1 Session A · concept table row "Tool definition" (Claude's name): answer given on request after the user got it wrong.
 - 2026-11-29 · Phase 1, W1 Session A · concept table rows 4 ("How a result is matched to its call") and 5 ("tool vs. final answer"): full answers given on request after the user's attempts and a fill-in-the-blank outline didn't land.
 - 2026-12-01 · Phase 1, W1 Session A · full concept table (Claude and Gemini columns) answers given on request after the user's Gemini column mixed in Claude names. Gemini names taken from the installed `@google/genai` 3.6.1 type definitions; the docs page redirected and couldn't be fetched.
+- 2026-12-01 · Phase 1, W1 Session B step 2 · the three-entry `contents` array and the second `generateContent` call: full solution given step by step on request, after the user's attempt had placeholder and type errors. Type-checked but not run against the API.
