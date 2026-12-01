@@ -10,11 +10,11 @@ Read: Claude tool use overview (40 min, concepts only) · Gemini function callin
 
 | Concept | Claude's name | Gemini's name |
 |---|---|---|
-| Tool definition |  **tools**: Each entry is an object with three fields: name, description, input_schema | **tools**: name, description, input_schema |
-| Tool call (the model asks your code to run something) | **tool_use**, a block inside the response's content list, with fields `id`, `name` and `input`. | **tools**: `name`, `description`, `input_schema` |
-| Tool result (you send the output back) | **tool_result**: it goes in a user-role message with fields tool_use_id and content | A tool_result content block in a user message: tool_use_id, content |
-| How a result is matched to its call | the id | tool_use_id = the call's id |
-| How you know the model wants a tool, not a final answer | response.functionCalls is non-empty (otherwise read response.text) | stop_reason: "tool_use" |
+| Tool definition | An entry in the request's `tools` list: `name`, `description`, `input_schema` |`tools: [{ functionDeclarations: [ … ] }]`, where each declaration has `name`, `description`, `parameters` |
+| Tool call (the model asks your code to run something) | `tool_use`, a block inside the response's content list, with fields `id`, `name` and `input`. | `functionCall` part in the model's content, with `id`, `name`, `args`. The SDK collects them into `response.functionCalls`. |
+| Tool result (you send the output back) | `tool_result`: it goes in a user-role message with fields `tool_use_id` and `content` | `functionResponse.id` equals `functionCall.id`, and the `name` must match too |
+| How a result is matched to its call | `tool_result.tool_use_id` equals `tool_use.id` | `functionResponse.id` equals `functionCall.id`, and the `name` must match too |
+| How you know the model wants a tool, not a final answer | `stop_reason` is `"tool_use"`, or `content` has a `tool_use` block | `response.functionCalls` is non-empty. Otherwise it's a final answer, so read `response.text`. |
 
 ### Questions
 
