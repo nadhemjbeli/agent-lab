@@ -7,7 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "hello": "tsx --env-file=.env src/hello.ts",
     "agent": "tsx --env-file=.env src/phase1/agent.ts",
-    "playground": "tsx --env-file=.env src/phase1/playground.ts"
+    "playground": "tsx --env-file=.env src/phase1/playground.ts",
+    "experiment": "tsx --env-file=.env src/phase1/experiment.ts"
   },
   "keywords": [],
   "author": "",

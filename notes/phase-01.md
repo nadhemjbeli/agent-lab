@@ -87,8 +87,8 @@ Model hard-coded in the script: changing GEMINI_MODEL in .env did nothing until 
 
 | Experiment | My prediction | What happened | Why? |
 |---|---|---|---|
-| Mode `AUTO` | | | |
-| Mode `ANY` | | | |
+| Mode `AUTO` | Still calls `controlLight`, because the sentence is clearly about lights. | `functionCalls` has `controlLight` with brightness around 30 and warm. | in `AUTO` the model decides. The request matches a declared function, so it picks it. |
+| Mode `ANY` | Must call a function. | **Seen:** `controlLight, { brightness: 30, colorTemperature: 'warm' }`, with an `id`. | |
 | Mode `NONE` | | | |
 | A question that needs no tool | | | |
 | The function returns an error message | | | |
