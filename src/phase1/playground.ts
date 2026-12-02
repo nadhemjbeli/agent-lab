@@ -1,6 +1,6 @@
 import {GoogleGenAI, FunctionCallingConfigMode, type FunctionDeclaration, Type} from '@google/genai';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY as string;
-
+const GEMINI_MODEL = process.env.GEMINI_MODEL as string;
 async function main() {
   const controlLightDeclaration: FunctionDeclaration = {
     name: 'controlLight',
@@ -20,7 +20,7 @@ async function main() {
 
   const ai = new GoogleGenAI({apiKey: GEMINI_API_KEY});
   const response = await ai.models.generateContent({
-    model: 'gemini-3.8-flash',
+    model: GEMINI_MODEL,
     contents: 'Dim the lights so the room feels cozy and warm.',
     config: {
       toolConfig: {
@@ -37,7 +37,7 @@ async function main() {
 
   console.log(response.functionCalls);
   console.log(response.candidates?.[0]?.content);
-
+//   step 2: Simulate the function call and provide the response back to the model
   const question = 'Dim the lights so the room feels cozy and warm.';
   const modelContent = response.candidates?.[0]?.content;
   const call = response.functionCalls?.[0];
@@ -54,7 +54,7 @@ async function main() {
   } }] },
 ];
     const finalResponse = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: GEMINI_MODEL,
       contents,
       config:{
         tools: [{functionDeclarations: [controlLightDeclaration]}],

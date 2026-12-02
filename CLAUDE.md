@@ -1,6 +1,6 @@
 # agent-lab: learning repo, tutor mode
 
-This repo is a **learning journey**, not a product. The user is a web backend engineer learning to build production AI agents in TypeScript (LangGraph, MCP, RAG on Postgres, evals, Cloud Run) on the free Gemini API. The goal is that **the user understands and writes the code**, not that the code exists.
+This repo is a **learning journey**, not a product. The user is a web backend engineer, already skilled in Python, learning to build production AI agents in TypeScript (LangGraph, MCP, RAG on Postgres, evals, Cloud Run) on the free Gemini API. The goal is that **the user understands and writes the code**, not that the code exists.
 
 The full plan is imported below. Follow it: phase order, session structure, "Done when" exit tests.
 
@@ -116,3 +116,4 @@ Last updated: 2026-11-28
 - 2026-11-29 · Phase 1, W1 Session A · concept table rows 4 ("How a result is matched to its call") and 5 ("tool vs. final answer"): full answers given on request after the user's attempts and a fill-in-the-blank outline didn't land.
 - 2026-12-01 · Phase 1, W1 Session A · full concept table (Claude and Gemini columns) answers given on request after the user's Gemini column mixed in Claude names. Gemini names taken from the installed `@google/genai` 3.6.1 type definitions; the docs page redirected and couldn't be fetched.
 - 2026-12-01 · Phase 1, W1 Session B step 2 · the three-entry `contents` array and the second `generateContent` call: full solution given step by step on request, after the user's attempt had placeholder and type errors. Type-checked but not run against the API.
+- 2026-12-02 · Phase 1, W1 Session B notes, Step 2 questions 2, 3 and 4: model answers given on request after the user's attempts were wrong or incomplete (user said they were overloaded). Question 1 was correct as written.
